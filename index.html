@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Curtains - ИИ-менеджер салона штор</title>
+    <!-- Google Fonts: Outfit for a premium, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="header-info">
+                <h1>Smart Curtains</h1>
+                <p>AI-Дизайнер</p>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn"><i class="fa-solid fa-moon"></i></button>
+                <button id="reset-chat" class="icon-btn" title="Начать заново"><i class="fa-solid fa-rotate-right"></i></button>
+            </div>
+        </header>
+
+        <!-- Live Estimate Widget -->
+        <div id="live-estimate-widget" class="live-estimate hidden">
+            <div style="font-size: 0.8rem; color: var(--text-secondary);">Предварительно:</div>
+            <strong><i class="fa-solid fa-calculator"></i> ~ <span id="live-price">0</span> тг</strong>
+        </div>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container" id="chat-container">
+            <!-- Messages will be injected here by app.js -->
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area">
+            <div class="options-container" id="options-container">
+                <!-- Action buttons (quick replies) injected here -->
+            </div>
+            
+            <div class="input-wrapper">
+                <input type="file" id="image-upload" accept="image/*" class="hidden">
+                <button id="attach-btn" class="icon-btn attachment-btn" title="Прикрепить фото">
+                    <i class="fa-solid fa-paperclip"></i>
+                </button>
+                <div id="image-preview-container" class="hidden flex-center">
+                    <img id="image-preview" src="" alt="preview">
+                    <button id="remove-image-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <input type="text" id="user-input" placeholder="Напишите сообщение или выберите вариант..." autocomplete="off" disabled>
+                <button id="send-btn" disabled>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Commercial Proposal Modal -->
+        <div id="proposal-modal" class="modal-overlay hidden">
+            <div class="modal-content doc-modal">
+                <header class="modal-header">
+                    <h2><i class="fa-solid fa-file-invoice-dollar"></i> Коммерческое предложение</h2>
+                    <button id="close-proposal-btn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+                </header>
+                <div class="modal-body doc-body" id="proposal-print-area">
+                    <div class="doc-header">
+                        <div class="doc-top">
+                            <h3 style="color:red; margin-bottom:5px;">Студия дизайна «АЛТЫН»</h3>
+                            <h2 style="text-align:center; margin:10px 0;">Коммерческое предложение № заказ______</h2>
+                            <p style="text-align:right; font-size:12px;">Товар обмену и возврату не подлежит</p>
+                        </div>
+                        <div class="doc-meta" style="display:flex; justify-content:space-between; margin-top:15px; border-bottom:1px solid #000; padding-bottom:10px;">
+                            <span><strong>ЗАКАЗЧИК</strong> _______________________</span>
+                            <span><strong>КОМНАТА</strong> ___________________</span>
+                            <span><strong>ШИРИНА</strong> ______</span>
+                            <span><strong>ВЫСОТА</strong> _________</span>
+                        </div>
+                        <div style="margin-top:10px;">
+                            <span><strong>Дизайнер</strong> __________</span>
+                        </div>
+                    </div>
+                    
+                    <div id="proposal-content" style="margin-top:20px;">
+                        <!-- Table injected here -->
+                    </div>
+                    
+                    <div class="doc-footer" style="margin-top:30px; border-top:1px solid #000; padding-top:15px; font-size: 14px; line-height: 1.6;">
+                        <p><strong>Заказчик:</strong> ___________________________________ <strong>Адрес:</strong> ___________________________________ <strong>Тел.:</strong> _________________________</p>
+                        <p>Дизайн и размеры согласованы (подпись) _________________ <strong>Дата:</strong> _______________________ <strong>Инста</strong> _________________________</p>
+                        <p style="text-align:center; margin-top: 20px;">
+                            Адрес: г.Атырау, ул.Абулхайр-хана 65, ЖК «TALAN LIFE», 8 офис<br>
+                            Телефон: раб. 8 (778) 090 50 10, эл.адрес: altynsd@mail.ru
+                        </p>
+                    </div>
+                </div>
+                <footer class="modal-footer">
+                    <button id="print-proposal-btn" class="primary-btn"><i class="fa-solid fa-file-pdf"></i> Сохранить PDF / Печать</button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti for success celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
